@@ -804,4 +804,18 @@ try{native('liveChat').then(v=>{S.lchat=v||[];renderChat()}).catch(()=>{})}catch
   if(HAS)VaniNative.uiSource&&(S.ui.source=S.ui.source||VaniNative.uiSource());
 })();
 
+/* keep input above keyboard */
+(function(){
+  const v=window.visualViewport;if(!v)return;
+  const ph=$('ph'),nv=$('nv'),base=Math.max(v.height,window.innerHeight);
+  function fit(){
+    ph.style.height=v.height+'px';ph.style.top=v.offsetTop+'px';
+    const kb=base-v.height>120;if(nv)nv.style.display=kb?'none':'';
+    const a=document.activeElement;
+    if(kb&&a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'))setTimeout(()=>{try{a.scrollIntoView({block:'nearest'})}catch(e){}},60);
+  }
+  v.addEventListener('resize',fit);v.addEventListener('scroll',fit);
+  document.addEventListener('focusin',()=>setTimeout(fit,300));
+  document.addEventListener('focusout',()=>setTimeout(fit,100));
+})();
 </script></body></html>
