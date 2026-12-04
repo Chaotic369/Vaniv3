@@ -21,7 +21,7 @@ import kotlin.math.sin
  * Geometry is the same as the SVG in assets/ui/index.html (100 x 100 space).
  */
 class OrbView(ctx: Context) : View(ctx) {
-    var accent = 0xFFEC3B46.toInt()
+    var accent = 0xFFE879F9.toInt()
     /** 0 idle, 1 listening, 2 speaking, 3 working. */
     @Volatile var mode = 0
     @Volatile private var level = 0f
@@ -80,17 +80,17 @@ class OrbView(ctx: Context) : View(ctx) {
         c.scale(s, s)
 
         line.color = accent
-        if (active) { line.alpha = 70; line.strokeWidth = w * 3.2f; c.drawCircle(50f, 50f, 48f, line) }
+        
         line.alpha = if (active) 255 else 165; line.strokeWidth = w
-        c.drawCircle(50f, 50f, 49f, line)
+        
         for (i in wavyA.indices) { c.save(); c.rotate(spin * 4f, 50f, 50f); c.drawPath(wavyA[i], line); c.restore() }
         for (i in wavyB.indices) { c.save(); c.rotate(-spin * 6f, 50f, 50f); c.drawPath(wavyB[i], line); c.restore() }
         c.save(); c.rotate(spin * 2f, 50f, 50f); c.drawPath(spokes, line); c.restore()
 
         // centre disc
-        c.drawCircle(50f, 50f, 20.7f, fill)
+        
         line.alpha = 255; line.strokeWidth = max(0.8f, 1f * px / s)
-        c.drawCircle(50f, 50f, 20.7f, line)
+        
         if ((mode == 1 || mode == 2) && level > 0.04f) {
             bar.color = accent
             for (i in 0 until 5) {
@@ -100,10 +100,10 @@ class OrbView(ctx: Context) : View(ctx) {
             }
         } else {
             bar.color = accent
-            rect.set(45f, 36f, 55f, 55f); c.drawRoundRect(rect, 5f, 5f, bar)
-            line.strokeWidth = max(1.6f, 1.4f * px / s)
-            rect.set(40f, 42f, 60f, 62f); c.drawArc(rect, 0f, 180f, false, line)
-            c.drawLine(50f, 62f, 50f, 67f, line); c.drawLine(44f, 67f, 56f, 67f, line)
+            line.strokeWidth = 1.67f; rect.set(47.5f, 41.67f, 52.5f, 51.67f); c.drawRoundRect(rect, 2.5f, 2.5f, line)
+            line.strokeWidth = 1.67f
+            rect.set(44.17f, 44.17f, 55.83f, 55.83f); c.drawArc(rect, 0f, 180f, false, line); c.drawLine(55.83f, 48.33f, 55.83f, 50f, line); c.drawLine(44.17f, 48.33f, 44.17f, 50f, line)
+            c.drawLine(50f, 55.83f, 50f, 58.33f, line)
         }
         c.restore()
         if (!still) postInvalidateOnAnimation()
