@@ -350,6 +350,16 @@ input,textarea,select,button{border:0;outline:none}
 .btn{box-shadow:none}
 #orb.live{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--red) 55%,transparent))}
 .tap{background:color-mix(in srgb,var(--red) 55%,transparent)}
+/* purple accents */
+:root{--pu:#a78bfa;--pu2:#7c3aed}
+:root[data-theme=light]{--pu:#7c3aed;--pu2:#6d28d9}
+#msgs .m.u{background:linear-gradient(135deg,var(--pu),var(--pu2))}
+nav button.on::before{background:var(--pu)}
+nav button.on{color:var(--pu)}
+.albl,.pmh,#msgs .m.a::before{color:var(--pu)}
+.acci{color:var(--pu);background:color-mix(in srgb,var(--pu) 16%,transparent)}
+#orb.live{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--pu) 60%,transparent))}
+.chip.p{background:var(--pu2)}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
