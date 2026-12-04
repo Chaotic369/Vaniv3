@@ -655,16 +655,40 @@ stamp(SG,prev,rad*2.4,al*.55);stamp(SW,prev,rad,al*.8)});
 x.restore()}
 })();
 var holdPt=null,holdOrb=false,holdN=0;
-function holdSpawn(){if(still||!holdPt)return;var p=holdPt;
-if(holdOrb){var o=$('orb').getBoundingClientRect(),r=ph.getBoundingClientRect(),a=holdN++*2.4,d=Math.min(W,H)*.23*2;
-p={x:o.left-r.left+o.width/2+Math.cos(a)*d,y:o.top-r.top+o.height/2+Math.sin(a)*d}}
-beams.push({x:p.x,y:p.y,p:0});if(beams.length>18)beams.shift()}
+function holdSpawn(){if(still||!holdPt||holdOrb)return;
+beams.push({x:holdPt.x,y:holdPt.y,p:0});if(beams.length>18)beams.shift()}
 function holdEnd(){holdPt=null}
 ph.addEventListener('pointerdown',function(e){holdPt=at(e);holdOrb=$('orb').contains(e.target);if(holdOrb)holdSpawn()});
 ph.addEventListener('pointermove',function(e){if(holdPt)holdPt=at(e)});
 window.addEventListener('pointerup',holdEnd);window.addEventListener('pointercancel',holdEnd);window.addEventListener('blur',holdEnd);
 ph.addEventListener('pointerleave',holdEnd);
 setInterval(holdSpawn,320);
+drawBeams=(function(base){
+var amt=0,clock=0,prevT=0,until=0;
+var spr=document.createElement('canvas');spr.width=spr.height=64;
+var q=spr.getContext('2d'),sg=q.createRadialGradient(32,32,0,32,32,32);
+sg.addColorStop(0,'rgba(251,234,255,1)');sg.addColorStop(.2,'rgba(232,121,249,.7)');sg.addColorStop(.55,'rgba(232,121,249,.16)');sg.addColorStop(1,'rgba(232,121,249,0)');
+q.fillStyle=sg;q.fillRect(0,0,64,64);
+var bits=Array.from({length:70},function(){return {a:Math.random()*Math.PI*2,u:Math.random(),s:.8+Math.random()*.4,z:3+Math.random()*5}});
+ph.addEventListener('pointerdown',function(e){if($('orb').contains(e.target))until=performance.now()+1400});
+return function(h){base(h);
+var now=performance.now(),dt=Math.min(.05,(now-(prevT||now))/1000);prevT=now;
+var on=(holdPt&&holdOrb)||now<until;
+amt+=((on?1:0)-amt)*Math.min(1,dt*(on?3:1.2));
+if(amt<.005)return;
+clock+=dt;
+var R=h.R;x.save();x.globalCompositeOperation='lighter';
+for(var i=0;i<5;i++){var u=(clock*.32+i/5)%1,rad=R*(2.15-1.15*Math.pow(u,1.7)),out=rad+R*.35,inn=Math.max(0,rad-R*.25);
+var g=x.createRadialGradient(h.x,h.y,inn,h.x,h.y,out);
+g.addColorStop(0,'rgba(232,121,249,0)');g.addColorStop((rad-inn)/(out-inn),'rgba(232,121,249,.3)');g.addColorStop(1,'rgba(124,58,237,0)');
+x.globalAlpha=amt*Math.pow(Math.sin(Math.PI*u),1.5);x.fillStyle=g;x.beginPath();x.arc(h.x,h.y,out,0,Math.PI*2);x.arc(h.x,h.y,inn,0,Math.PI*2,true);x.fill()}
+bits.forEach(function(p){var u=(p.u+clock*.26*p.s)%1;
+for(var j=0;j<9;j++){var v=u-j*.012;if(v<0)break;
+var w=v*v,rad=R*(1+1.15*(1-w)),a=p.a+2.8*w,z=p.z*(1-.5*v)*(1-j/12);
+x.globalAlpha=amt*Math.min(1,v*4)*Math.min(1,(1-v)*5)*(1-j/9)*.55;
+x.drawImage(spr,h.x+Math.cos(a)*rad-z,h.y+Math.sin(a)*rad-z,z*2,z*2)}});
+x.restore()}
+})(drawBeams);
 color();size();if(!still)requestAnimationFrame(frame);
 })();
 /* ---------- bridge ---------- */
