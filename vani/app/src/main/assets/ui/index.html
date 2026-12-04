@@ -723,6 +723,12 @@ disk(lit,true)}
 })(drawBeams);
 ph.addEventListener('pointerdown',function(){waves=[]});
 ph.addEventListener('pointerdown',function(){waves=[]});
+(function(){
+function greyOne(el,prop,val){el.style.setProperty(prop,val,'important')}
+function greySet(){$('set').querySelectorAll('.albl,.pmh,.acci,.acci svg').forEach(function(el){greyOne(el,'color','#8a8a93');greyOne(el,'-webkit-text-fill-color','#8a8a93');if(el.classList.contains('acci'))greyOne(el,'background','rgba(127,127,127,.14)')})}
+new MutationObserver(greySet).observe($('set'),{childList:true,subtree:true});
+greySet();
+})();
 color();size();if(!still)requestAnimationFrame(frame);
 })();
 /* ---------- bridge ---------- */
