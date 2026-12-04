@@ -486,7 +486,9 @@ body::after{background:radial-gradient(circle closest-side,rgba(232,121,249,.95)
 html::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,0,0,.04) 62%,rgba(0,0,0,.12) 74%,rgba(0,0,0,.24) 86%,rgba(0,0,0,.36) 100%)!important}
 /* top-left glow, same soft style as bottom-right */
 body::before{z-index:
-body::after{display:none!important}
+body::after,#ph::after,main::after,#home::after,nav::after{display:none!important}
+body::before{animation:none!important;transform:none!important}
+nav,#nv{box-shadow:none!important;background-image:none!important}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
