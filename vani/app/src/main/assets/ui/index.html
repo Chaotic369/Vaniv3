@@ -298,6 +298,31 @@ select.f,textarea.f{color:var(--on);font:inherit;background:rgba(127,127,127,.13
 .bar{display:none}
 #chat .bar{display:flex;justify-content:flex-end;min-height:0;padding:8px 12px 0;border:0}
 #chat .bar h1,#chat .bar p{display:none}
+/* ui polish */
+.body{padding-top:14px;gap:14px}
+#msgs{padding-top:12px}
+.card{border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
+#home .card,#apps .card,#set .card{box-shadow:inset 0 0 0 1px var(--line)}
+h3{letter-spacing:.2px}
+.btn,.chip,.pi,.ddo,.ahead{transition:transform .12s ease,filter .12s ease,background-color .15s ease}
+.btn:active,.chip:active,.ahead:active{transform:scale(.97);filter:brightness(1.15)}
+.btn{box-shadow:0 4px 14px rgba(179,32,43,.28)}
+.btn.g,.btn.d,.btn:disabled{box-shadow:none}
+.inp input,.f{transition:background-color .15s ease}
+.inp input:focus,.f:focus{background:color-mix(in srgb,var(--card) 80%,var(--red))}
+nav{background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav button{position:relative;transition:color .15s ease}
+nav button.on::before{content:"";position:absolute;top:0;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:var(--red)}
+nav button.on b{transform:translateY(-1px)}
+#orb.live{filter:drop-shadow(0 0 18px rgba(236,59,70,.55))}
+#stat{font-size:13px;min-height:20px}
+#msgs .m{font-size:14px}
+#msgs .m.u{box-shadow:0 3px 10px rgba(179,32,43,.25)}
+#chat .inp{margin:6px 12px 12px;padding:6px 6px 6px 10px;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.sheet .sh,#asheet .sh,#pick .sh{box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.sheet .sh::before{content:"";align-self:center;width:38px;height:4px;border-radius:2px;background:rgba(127,127,127,.4);margin-bottom:4px}
+#toast{background:var(--sf);color:var(--on);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 0 1px var(--line)}
+.chip.p,.btn{letter-spacing:.2px}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
