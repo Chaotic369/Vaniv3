@@ -484,9 +484,19 @@ body::before,body::after{filter:none!important;border-radius:0!important}
 body::before{background:radial-gradient(circle closest-side,rgba(109,79,216,.95) 0%,rgba(109,79,216,.80) 12%,rgba(109,79,216,.60) 25%,rgba(109,79,216,.38) 40%,rgba(109,79,216,.20) 55%,rgba(109,79,216,.08) 72%,rgba(109,79,216,.02) 88%,rgba(109,79,216,0) 100%)!important}
 body::after{background:radial-gradient(circle closest-side,rgba(232,121,249,.95) 0%,rgba(232,121,249,.78) 12%,rgba(232,121,249,.58) 25%,rgba(232,121,249,.36) 40%,rgba(232,121,249,.18) 55%,rgba(232,121,249,.07) 72%,rgba(232,121,249,.02) 88%,rgba(232,121,249,0) 100%)!important}
 html::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,0,0,.04) 62%,rgba(0,0,0,.12) 74%,rgba(0,0,0,.24) 86%,rgba(0,0,0,.36) 100%)!important}
+/* edge glow: top + left */
+#edgefx{position:absolute!important;inset:0;z-index:3!important;pointer-events:none;border-radius:inherit;overflow:hidden;background:radial-gradient(circle at 0 0,rgba(232,121,249,.34) 0,rgba(139,116,232,.16) 22%,transparent 46%),linear-gradient(180deg,rgba(139,116,232,.20) 0,rgba(139,116,232,.06) 34px,transparent 90px),linear-gradient(90deg,rgba(139,116,232,.18) 0,rgba(139,116,232,.05) 18px,transparent 52px);animation:edgebreathe 5s ease-in-out infinite alternate}
+#edgefx::before,#edgefx::after{content:"";position:absolute;top:0;left:0;box-shadow:0 0 8px 1px rgba(232,121,249,.75),0 0 22px 4px rgba(124,58,237,.55)}
+#edgefx::before{right:0;height:2px;background:linear-gradient(90deg,#e879f9,#8b74e8,#67e8f9,#8b74e8,#e879f9);background-size:200% 100%;animation:edgetop 6s linear infinite}
+#edgefx::after{bottom:0;width:2px;background:linear-gradient(180deg,#e879f9,#8b74e8,#67e8f9,#8b74e8,#e879f9);background-size:100% 200%;animation:edgeleft 6s linear infinite reverse}
+@keyframes edgetop{from{background-position:0 0}to{background-position:200% 0}}
+@keyframes edgeleft{from{background-position:0 0}to{background-position:0 200%}}
+@keyframes edgebreathe{from{opacity:.7}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#edgefx,#edgefx::before,#edgefx::after{animation:none}}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
+  <div id="edgefx" aria-hidden="true"></div>
  <main>
   <section class="scr on" id="home">
    <div class="bar"><h1>Vani</h1><p>Say “Vani”, or use a trigger below</p></div>
