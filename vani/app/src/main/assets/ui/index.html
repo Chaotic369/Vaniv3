@@ -414,6 +414,16 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none}
 #chat .inp input,#chat .inp input:focus{background:transparent;box-shadow:none;filter:none}
 #chat .inp .btn,#chat .inp .btn:focus{box-shadow:none;filter:none}
 button:focus-visible,input:focus-visible{filter:none}
+/* accent: soft violet */
+:root{--pr:#6d4fd8;--red:#a995f0;--pu:#a995f0;--pu2:#6d4fd8}
+:root[data-theme=light]{--pr:#6d4fd8;--red:#5a3fc0;--pu:#6d4fd8;--pu2:#5a3fc0}
+#msgs .m.u{background:linear-gradient(135deg,#8b74e8,var(--pr))}
+.chip.p,.btn{background:var(--pr)}
+.btn.g,.btn.d{background:var(--card)}
+.btn.d,#apps .app .btn.d{color:var(--red)}
+.albl,.pmh,#apps .albl,.acci{color:var(--red)}
+.acci,.ddo[aria-selected=true]{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.tap{background:color-mix(in srgb,var(--red) 50%,transparent)}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
