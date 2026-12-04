@@ -679,7 +679,13 @@ g.addColorStop(0,'rgba(232,121,249,0)');g.addColorStop(.07,'rgba(245,184,255,.55
 x.save();x.globalCompositeOperation='lighter';
 x.globalAlpha=amt*h.k;x.fillStyle=g;x.beginPath();x.arc(h.x,h.y,R*2.6,0,Math.PI*2);x.fill();
 x.strokeStyle='#f5b8ff';x.lineWidth=6;x.globalAlpha=amt*h.k*.35;x.beginPath();x.arc(h.x,h.y,R*1.02,0,Math.PI*2);x.stroke();
-x.restore()}
+x.restore();
+var lit={x:h.x,y:h.y,R:R,k:h.k*amt*.9};
+x.save();x.beginPath();x.rect(0,0,W,H);x.arc(h.x,h.y,R,0,Math.PI*2,true);x.clip();disk(lit,false);x.restore();
+halo(lit);
+disk(lit,true);
+var geo=$('orb').querySelector('.geo');
+if(geo)geo.style.filter=amt>.02?'brightness('+(1+amt*.8).toFixed(2)+') drop-shadow(0 0 '+(amt*7).toFixed(1)+'px #f5b8ff)':''}
 })(drawBeams);
 color();size();if(!still)requestAnimationFrame(frame);
 })();
