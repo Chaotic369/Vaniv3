@@ -294,6 +294,10 @@ select.f,textarea.f{color:var(--on);font:inherit;background:rgba(127,127,127,.13
 .bar h1::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:middle}
 .bar p{display:none}
 #cclr{position:static;flex:none;margin-left:auto}
+/* no top bar */
+.bar{display:none}
+#chat .bar{display:flex;justify-content:flex-end;min-height:0;padding:8px 12px 0;border:0}
+#chat .bar h1,#chat .bar p{display:none}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
