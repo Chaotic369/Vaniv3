@@ -682,7 +682,11 @@ x.strokeStyle='#f5b8ff';x.lineWidth=6;x.globalAlpha=amt*h.k*.35;x.beginPath();x.
 x.restore();
 var lit={x:h.x,y:h.y,R:R,k:h.k*amt*.9};
 x.save();x.beginPath();x.rect(0,0,W,H);x.arc(h.x,h.y,R,0,Math.PI*2,true);x.clip();disk(lit,false);x.restore();
-halo(lit);
+x.save();x.globalCompositeOperation='lighter';
+x.strokeStyle='#e879f9';x.lineWidth=h.R*.12;x.globalAlpha=lit.k*.22;x.beginPath();x.arc(h.x,h.y,h.R*1.08,0,Math.PI*2);x.stroke();
+x.strokeStyle='#f5b8ff';x.lineWidth=5;x.globalAlpha=lit.k*.4;x.beginPath();x.arc(h.x,h.y,h.R*1.02,0,Math.PI*2);x.stroke();
+x.strokeStyle='#fbeaff';x.lineWidth=1.4;x.globalAlpha=lit.k*.9;x.stroke();
+x.restore();
 disk(lit,true);
 var geo=$('orb').querySelector('.geo');
 if(geo)geo.style.filter=amt>.02?'brightness('+(1+amt*.8).toFixed(2)+') drop-shadow(0 0 '+(amt*7).toFixed(1)+'px #f5b8ff)':''}
