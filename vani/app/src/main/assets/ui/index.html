@@ -455,6 +455,12 @@ button:focus-visible,input:focus-visible{filter:none}
 #home .card,#home [class*=card]{background:#141418!important}
 #home .btn,#home button[id*=live],#home button[class*=live]{background:none!important}
 .btn:active,.chip:active,#chat .inp button:active{background:#2a2a32!important}
+body::before,body::after{content:"";position:fixed;z-index:0;pointer-events:none;width:90vmax;height:90vmax;border-radius:50%;filter:blur(60px);opacity:.16;will-change:transform}
+body::before{left:-45vmax;top:-30vmax;background:radial-gradient(circle,#6d4fd8 0%,transparent 65%);animation:amb1 26s ease-in-out infinite alternate}
+body::after{right:-50vmax;bottom:-40vmax;background:radial-gradient(circle,#e879f9 0%,transparent 65%);opacity:.11;animation:amb2 32s ease-in-out infinite alternate}
+@keyframes amb1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(18vmax,22vmax,0) scale(1.15)}}
+@keyframes amb2{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-20vmax,-16vmax,0) scale(.95)}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
