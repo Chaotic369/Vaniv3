@@ -461,6 +461,21 @@ body::after{right:-50vmax;bottom:-40vmax;background:radial-gradient(circle,#e879
 @keyframes amb1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(18vmax,22vmax,0) scale(1.15)}}
 @keyframes amb2{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-20vmax,-16vmax,0) scale(.95)}}
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+html::before{content:"";position:fixed;inset:-10% 0 0 0;z-index:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#cfc4ff 50%,transparent 51%),radial-gradient(1px 1px at 28% 68%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 38%,#f5b8ff 50%,transparent 51%),radial-gradient(1px 1px at 61% 82%,#cfc4ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 77% 24%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 58%,#f5b8ff 50%,transparent 51%),radial-gradient(1px 1px at 8% 90%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 52% 8%,#cfc4ff 50%,transparent 51%);animation:stars 40s linear infinite,twk 5s ease-in-out infinite alternate}
+@keyframes stars{from{transform:translateY(0)}to{transform:translateY(-10%)}}
+@keyframes twk{from{opacity:.25}to{opacity:.6}}
+html::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45) 100%)}
+#home .orbw{animation:flt 7s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#home,#acts,#chat,#set{animation:pgin .35s ease both}
+@keyframes pgin{from{opacity:0}to{opacity:1}}
+#home .card,#home [class*=card]{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+#home .card:nth-of-type(2),#home [class*=card]:nth-of-type(2){animation-delay:.08s}
+#home .card:nth-of-type(3),#home [class*=card]:nth-of-type(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+button,.chip,.btn{transition:transform .15s ease,background .2s ease}
+button:active,.chip:active,.btn:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){html::before,#home .orbw,#home,#acts,#chat,#set,#home .card,#home [class*=card]{animation:none!important}}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
