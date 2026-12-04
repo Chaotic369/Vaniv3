@@ -647,14 +647,14 @@ function path(h,b,s){var dx=b.x-h.x,dy=b.y-h.y,r0=Math.max(Math.hypot(dx,dy),h.R
 return [h.x+r*Math.cos(a),h.y+r*Math.sin(a),r]}
 function stamp(c,p,rad,al){if(al<.002)return;x.globalAlpha=Math.min(1,al);x.drawImage(c,p[0]-rad,p[1]-rad,rad*2,rad*2)}
 return function(h){x.save();x.globalCompositeOperation='lighter';
-beams.forEach(function(b){var head=sm(b.p),tail=sm(b.p-.45);if(head-tail<.001)return;
+beams.forEach(function(b){if(b.last!==undefined)b.p=b.last+(b.p-b.last)*.6;b.last=b.p;var head=sm(b.p),tail=sm(b.p-.45);if(head-tail<.001)return;
 var prev=path(h,b,tail),fade=sm(b.p*4),al=0,rad=0;
 for(var i=1;i<=180;i++){var f=i/180,pt=path(h,b,tail+(head-tail)*f),ds=Math.hypot(pt[0]-prev[0],pt[1]-prev[1]),near=sm((pt[2]-h.R)/(h.R*.7));
 al=Math.pow(f,1.8)*fade*sm((pt[2]-h.R)/(h.R*.45));rad=(3+9*f)*(.45+.55*near);
-stamp(SG,pt,rad*1.5,al*.3*Math.min(1,ds/(rad*.3)));
-stamp(SW,pt,rad*.55,al*.75*Math.min(1,ds/(rad*.12)));
+stamp(SG,pt,rad*1.8,al*.18*Math.min(1,ds/(rad*.36)));
+stamp(SW,pt,rad*.6,al*.36*Math.min(1,ds/(rad*.13)));
 prev=pt}
-stamp(SG,prev,rad*2.4,al*.55);stamp(SW,prev,rad,al*.8)});
+stamp(SG,prev,rad*2.8,al*.28);stamp(SW,prev,rad*1.1,al*.38)});
 x.restore()}
 })();
 var holdPt=null,holdOrb=false,holdN=0;
