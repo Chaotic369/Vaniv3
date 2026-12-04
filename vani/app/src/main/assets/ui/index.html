@@ -654,6 +654,17 @@ prev=pt}
 stamp(SG,prev,rad*2.4,al*.55);stamp(SW,prev,rad,al*.8)});
 x.restore()}
 })();
+var holdPt=null,holdOrb=false,holdN=0;
+function holdSpawn(){if(still||!holdPt)return;var p=holdPt;
+if(holdOrb){var o=$('orb').getBoundingClientRect(),r=ph.getBoundingClientRect(),a=holdN++*2.4,d=Math.min(W,H)*.23*2;
+p={x:o.left-r.left+o.width/2+Math.cos(a)*d,y:o.top-r.top+o.height/2+Math.sin(a)*d}}
+beams.push({x:p.x,y:p.y,p:0});if(beams.length>18)beams.shift()}
+function holdEnd(){holdPt=null}
+ph.addEventListener('pointerdown',function(e){holdPt=at(e);holdOrb=$('orb').contains(e.target);if(holdOrb)holdSpawn()});
+ph.addEventListener('pointermove',function(e){if(holdPt)holdPt=at(e)});
+window.addEventListener('pointerup',holdEnd);window.addEventListener('pointercancel',holdEnd);window.addEventListener('blur',holdEnd);
+ph.addEventListener('pointerleave',holdEnd);
+setInterval(holdSpawn,320);
 color();size();if(!still)requestAnimationFrame(frame);
 })();
 /* ---------- bridge ---------- */
