@@ -54,8 +54,8 @@ private val fieldColors @Composable get() = OutlinedTextFieldDefaults.colors(unf
         OutlinedTextField(q, { q = it }, Modifier.padding(horizontal = 16.dp).fillMaxWidth(), placeholder = { Text("Search app, package or action") }, singleLine = true, shape = RoundedCornerShape(16.dp), colors = fieldColors)
         msg?.let { Muted(it, Modifier.padding(16.dp, 4.dp)) }
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (apps.isEmpty()) item { Card2 { Text("No apps yet", fontWeight = FontWeight.SemiBold); Muted("Add an installed app, or type a package name for a debug build.") } }
-            items(filtered, key = { it.packageName }) { app ->
+                    if (apps.isEmpty()) item { Card2 { Text("No apps yet", fontWeight = FontWeight.SemiBold); Muted("Add an installed app, or type a package name for a debug build."); Pill("Add app", Icons.Outlined.Add, primary = true) { picker = true } } }
+                    items(filtered, key = { it.packageName }) { app ->
                 AppCard(app, actions.filter { it.packageName == app.packageName }, aliases, expanded == app.packageName, vm,
                     onToggle = { expanded = if (expanded == app.packageName) null else app.packageName },
                     onAction = { a -> if (a.isDefined) runSheet = a else editing = app to a }, onNew = { editing = app to null })

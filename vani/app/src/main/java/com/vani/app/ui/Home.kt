@@ -66,9 +66,29 @@ import java.util.Date
             }
         }
         item { Text("Recent", fontWeight = FontWeight.SemiBold) }
-        item { Card2 { if (runs.isEmpty()) Muted("No runs yet.") else runs.take(8).forEach { r ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Text(if (r.ok) "✓" else "✕", color = if (r.ok) Color(0xFF3DDC84) else AccentBright)
-                Column(Modifier.weight(1f)) { Text(r.title, fontSize = 13.sp); Muted(DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(r.at)) + " · " + r.detail) } } } } }
+                item {
+                    val grouped = runs.fold(mutableListOf<Pair<com.vani.app.data.RunLog, Int>>()) { acc, r ->
+                        val last = acc.lastOrNull()
+                        if (last != null && last.first.title == r.title && last.first.detail == r.detail && last.first.ok == r.ok) {
+                            acc[acc.lastIndex] = last.first to (last.second + 1)
+                        } else if (acc.size < 8) {
+                            acc += r to 1
+                        }
+                        acc
+                    }
+                    Card2 {
+                        if (grouped.isEmpty()) Muted("No runs yet.")
+                        else grouped.forEach { (r, count) ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(if (r.ok) "✓" else "✕", color = if (r.ok) Color(0xFF3DDC84) else AccentBright)
+                                Column(Modifier.weight(1f)) {
+                                    Text(if (count > 1) "${r.title} (×$count)" else r.title, fontSize = 13.sp)
+                                    Muted(DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(r.at)) + " · " + r.detail)
+                                }
+                            }
+                        }
+                    }
+                }
     }
 }
 

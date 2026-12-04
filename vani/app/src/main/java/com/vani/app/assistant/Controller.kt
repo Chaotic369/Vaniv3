@@ -301,5 +301,8 @@ class Controller(private val ctx: Context, private val repo: Repo, private val s
         }
     }
     fun clearError() = set { it.copy(error = null) }
-    fun setNotice(msg: String) = set { it.copy(error = msg) }
+        fun setNotice(msg: String) {
+            val clean = msg.replace(Regex("\\s*For more information on this error, head to:\\s*\\S*.*", RegexOption.IGNORE_CASE), "").trim()
+            set { it.copy(error = clean.ifBlank { msg }) }
+        }
 }

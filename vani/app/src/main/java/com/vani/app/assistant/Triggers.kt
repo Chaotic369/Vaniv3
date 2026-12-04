@@ -671,8 +671,9 @@ When you finish a task, say so in one short sentence. If the user says stop or g
         LiveService.stop(app)
         app.controller.onWakeResume?.invoke()
         val secs = (endedAt - started) / 1000; val n = actionCount
-        scope.launch { app.repo.log("Live session", reason == null, if (reason == null) "$n actions · ${secs}s" else reason) }
-        if (reason != null) app.controller.setNotice(reason)
+                val cleanReason = reason?.replace(Regex("\\s*For more information on this error, head to:\\s*\\S*.*", RegexOption.IGNORE_CASE), "")?.trim()
+                scope.launch { app.repo.log("Live session", cleanReason == null, if (cleanReason == null) "$n actions · ${secs}s" else cleanReason) }
+                if (cleanReason != null) app.controller.setNotice(cleanReason)
     }
 }
 

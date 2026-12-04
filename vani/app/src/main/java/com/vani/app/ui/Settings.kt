@@ -76,7 +76,7 @@ private val fc @Composable get() = OutlinedTextFieldDefaults.colors(unfocusedBor
             Row(verticalAlignment = Alignment.CenterVertically) { Muted(status, Modifier.weight(1f)); Pill(if (busy) "Testing…" else "Save & test", primary = true, enabled = key.isNotBlank() && !busy) { vm.saveAndTest(key); key = "" } }
             Label("Model")
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant).clickable { ddOpen = !ddOpen; if (ddOpen && models.isEmpty() && p.hasGeminiKey) vm.refreshModels() }.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(p.model, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f)); Icon(if (ddOpen) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null) }
+                Text(p.model, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f)); Icon(if (ddOpen) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null) }
             if (ddOpen) Column(Modifier.clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(6.dp).heightIn(max = 300.dp)) {
                 val list = models.ifEmpty { listOf(com.vani.app.gemini.ModelInfo(p.model, p.model, "Load the real list by saving your key, then reopen this menu.")) }
                 LazyColumn { items(list, key = { it.id }) { m -> Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (m.id == p.model) Accent.copy(alpha = .14f) else Color.Transparent).clickable { scope.launch { vm.settings.setModel(m.id) }; ddOpen = false }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {

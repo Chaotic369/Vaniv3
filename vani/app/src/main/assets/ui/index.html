@@ -133,6 +133,8 @@ nav{border-top:0}
 #chat .inp .btn{width:42px;height:42px;padding:0;flex:none}
 #chat .inp .btn svg.i{width:18px;height:18px}
 #ci:placeholder-shown+.btn{opacity:.4}
+#chat>.chips{padding:4px 12px 2px;gap:6px}
+#chat>.chips .chip{padding:6px 11px;font-size:12px}
 @media(prefers-reduced-motion:reduce){#msgs{scroll-behavior:auto!important}#msgs .typing i{animation:none!important}}
 /* settings, dropdown and no outlines */
 *,*:focus,*:focus-visible{outline:none!important}
@@ -486,7 +488,7 @@ EV.assistant=d=>{S.asst=d;renderHome()};
 function renderApps(){
   const q=S.q.trim().toLowerCase();
   const list=S.apps.filter(a=>!q||a.label.toLowerCase().includes(q)||a.packageName.toLowerCase().includes(q)||S.actions.some(x=>x.packageName===a.packageName&&x.name.toLowerCase().includes(q)));
-  $('apps').innerHTML=!S.apps.length?'<div class="card"><h3>No apps yet</h3><div class="mut">Add an installed app, or type a package name for a debug build.</div></div>':list.map(appCard).join('')||'<div class="card mut">No match.</div>';
+  $('apps').innerHTML=!S.apps.length?'<div class="card" style="gap:10px"><h3>No apps yet</h3><div class="mut">Add an installed app, or type a package name for a debug build.</div><div class="row"><button class="chip p" data-a="openPick">'+ic('plus')+' Add app</button></div></div>':list.map(appCard).join('')||'<div class="card mut">No match.</div>';
 }
 const CT_APPS=['com.google.android.dialer','com.android.dialer','com.samsung.android.dialer','com.google.android.contacts','com.android.contacts','com.samsung.android.app.contacts','com.whatsapp','com.whatsapp.w4b','com.google.android.apps.messaging','com.android.mms','com.samsung.android.messaging'];
 function appCard(ap){
