@@ -585,7 +585,19 @@ for(var i=0;i<80;i++){var u=Math.random(),rad=inner+u*80,a=Math.random()*Math.PI
 q.strokeStyle=Math.random()>.6?'#e879f9':'#8b74e8';q.lineWidth=1+Math.random()*2.5;
 for(var j=0;j<24;j++){q.globalAlpha=al*Math.sin(Math.PI*(j+.5)/24);q.beginPath();q.arc(256,256,Math.min(rad,254),a+len*j/24,a+len*(j+1)/24);q.stroke()}}
 return c});
-var HP=null;
+var HP=null,beams=[];
+function beamPt(h,b,s){var c=Math.cos(.28),n=Math.sin(.28),dx=b.x-h.x,dy=b.y-h.y,u=dx*c-dy*n,v=dx*n+dy*c;
+var r=Math.hypot(u,v)*(1-s),a=Math.atan2(v,u)+2.8*s*s,X=r*Math.cos(a),Y=r*Math.sin(a)*(1-.66*s);
+return [h.x+X*c+Y*n,h.y-X*n+Y*c]}
+function drawBeams(h){x.save();x.globalCompositeOperation='lighter';x.lineCap='butt';
+beams.forEach(function(b){var q=b.p*b.p,head=Math.min(1,q),tail=Math.min(1,Math.max(0,q-.35));if(head<=tail)return;
+var prev=beamPt(h,b,tail);
+for(var i=1;i<=32;i++){var f=i/32,pt=beamPt(h,b,tail+(head-tail)*f),d=Math.hypot(pt[0]-h.x,pt[1]-h.y),al=f*f*Math.min(1,Math.max(0,(d-h.R*.85)/(h.R*.3)));
+x.beginPath();x.moveTo(prev[0],prev[1]);x.lineTo(pt[0],pt[1]);
+x.strokeStyle='#e879f9';x.lineWidth=2+7*f;x.globalAlpha=al*.28;x.stroke();
+x.strokeStyle='#fff';x.lineWidth=.5+1.8*f;x.globalAlpha=al*.9;x.stroke();
+prev=pt}});
+x.restore()}
 function hole(){var o=$('orb').getBoundingClientRect(),r=ph.getBoundingClientRect(),on=o.width>0;
 var cx=on?o.left-r.left+o.width/2:W/2,cy=on?o.top-r.top+o.height/2:H*.36,k=on?1:.4;
 cx+=(m.x-cx)*.05*m.s;cy+=(m.y-cy)*.05*m.s;
@@ -603,6 +615,7 @@ disk(h,false);
 glow(h,0,R*1.06,[[0,'rgba(0,0,0,.96)'],[.9,'rgba(0,0,0,.96)'],[1,'rgba(0,0,0,0)']]);
 glow(h,R*.94,R*1.4,[[0,'rgba(232,121,249,0)'],[.14,'rgba(245,184,255,.7)'],[.34,'rgba(232,121,249,.24)'],[1,'rgba(124,58,237,0)']]);
 disk(h,true);
+drawBeams(h);
 x.strokeStyle=col;x.lineWidth=1;for(const w of waves){x.globalAlpha=w.a*.25;x.beginPath();x.arc(w.x,w.y,w.r,0,Math.PI*2);x.stroke()}
 x.globalAlpha=1}
 const paths=$('orb').querySelectorAll('.geo path');
@@ -611,12 +624,13 @@ function frame(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt
 speed+=(($('orb').classList.contains('live')?3:1)-speed)*Math.min(1,dt*2);spin+=dt*speed;
 const e=Math.min(1,dt*4);if(T){m.x+=(T.x-m.x)*e;m.y+=(T.y-m.y)*e}m.s+=((T?1:0)-m.s)*e;
 waves.forEach(w=>{w.r+=dt*130;w.a*=Math.exp(-dt/1.4)});waves=waves.filter(w=>w.a>.03);
+beams.forEach(function(b){b.p+=dt*1.1});beams=beams.filter(function(b){return b.p<1.17});
 paint();turn();requestAnimationFrame(frame)}
 function at(e){const r=ph.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
 function aim(e){T=at(e);if(m.s<.05){m.x=T.x;m.y=T.y}}
 const off=()=>{T=null};
 ph.addEventListener('pointermove',e=>{if(!still)aim(e)});
-ph.addEventListener('pointerdown',e=>{if(still)return;aim(e);waves.push(Object.assign(at(e),{r:0,a:1}))});
+ph.addEventListener('pointerdown',e=>{if(still)return;aim(e);waves.push(Object.assign(at(e),{r:0,a:1}));beams.push(Object.assign(at(e),{p:0}));if(beams.length>12)beams.shift()});
 ph.addEventListener('pointerleave',off);ph.addEventListener('pointercancel',off);
 ph.addEventListener('pointerup',e=>{if(e.pointerType!='mouse')off()});
 window.addEventListener('resize',size);matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>{color();if(still)paint()});
