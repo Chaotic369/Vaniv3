@@ -73,8 +73,25 @@ class GeminiClient(private val settings: SettingsRepo) {
     }
 
     private fun extractText(o: JsonObject): String =
-        o["candidates"]?.jsonArray?.firstOrNull()?.jsonObject?.get("content")?.jsonObject?.get("parts")?.jsonArray
-            ?.mapNotNull { it.jsonObject["text"]?.jsonPrimitive?.contentOrNull }?.joinToString("") ?: ""
+            o["candidates"]?.jsonArray?.firstOrNull()?.jsonObject?.get("content")?.jsonObject?.get("parts")?.jsonArray
+                ?.mapNotNull { it.jsonObject["text"]?.jsonPrimitive?.contentOrNull }?.joinToString("") ?: ""
+
+        /** Fast grounded search helper for voice/background lookups using Gemini 2.5 Flash + Google Search. */
+        suspend fun searchGrounded(query: String, apiKey: String? = null): String {
+            val k = apiKey ?: key()
+            val sys = "Answer in 2 to 3 short, plain sentences suitable for spoken voice playback. No markdown, no bullet points, no URLs."
+            val body = buildJsonObject {
+                putJsonObject("systemInstruction") { putJsonArray("parts") { addJsonObject { put("text", sys) } } }
+                putJsonArray("contents") { addJsonObject { put("role", "user"); putJsonArray("parts") { addJsonObject { put("text", query) } } } }
+                putJsonArray("tools") { addJsonObject { putJsonObject("google_search") {} } }
+                putJsonObject("generationConfig") {
+                    put("temperature", 0.2)
+                    putJsonObject("thinkingConfig") { put("thinkingBudget", 0) }
+                }
+            }
+            val o = call(Request.Builder().url("$base/models/gemini-2.5-flash:generateContent").post(body.toString().toRequestBody(json)), k)
+            return extractText(o).trim().ifBlank { "No search results found." }
+        }
 
     /** Asks for a strict JSON plan. Screen text is passed ONLY inside a data block, never as instructions. */
         suspend fun plan(command: String, apps: List<AppDef>, model: String, screenContext: String? = null): Plan {

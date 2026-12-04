@@ -255,7 +255,7 @@ When you finish a task, say so in one short sentence. If the user says stop or g
             putJsonObject("generationConfig") { putJsonArray("responseModalities") { add("AUDIO") } }
             putJsonObject("systemInstruction") { putJsonArray("parts") { addJsonObject { put("text", SYSTEM + (if (catalog.isNotBlank()) "\n\nSaved skills:\n$catalog" else "\n\nSaved skills: none yet.") + (if (recent.isNotBlank()) "\n\nRecent tasks (memory from earlier sessions, newest first):\n$recent" else "")) } } }
             putJsonObject("contextWindowCompression") { putJsonObject("slidingWindow") {} }
-            putJsonArray("tools") { addJsonObject { putJsonObject("googleSearch") {} }; addJsonObject { put("functionDeclarations", declarations()) } }
+            putJsonArray("tools") { addJsonObject { put("functionDeclarations", declarations()) } }
             putJsonObject("inputAudioTranscription") {}
             putJsonObject("outputAudioTranscription") {}
         }
@@ -275,6 +275,7 @@ When you finish a task, say so in one short sentence. If the user says stop or g
         val base = runCatching { (Json.parseToJsonElement(app.assets.open("GeminiLiveToolsSchema.json").bufferedReader().use { it.readText() }) as JsonArray).toList() }.getOrDefault(emptyList())
         val extra = listOf(
             decl("launch_app", "Opens an installed app by its name, for example WhatsApp or Chrome.", "appName" to "Name of the app to open", required = listOf("appName")),
+                        decl("web_search", "Searches Google for real-time news, facts, weather, sports scores, or current questions. Works with the screen off and phone locked.", "query" to "Search query to look up", required = listOf("query")),
             decl("read_screen", "Returns what is currently visible on screen as text. Use it before tapping when unsure."),
             decl("end_session", "Ends the live session when the user says stop or goodbye."),
             decl("task_start", "Call at the start of every new task so every step that works is remembered, even after the session ends.",
@@ -445,8 +446,8 @@ When you finish a task, say so in one short sentence. If the user says stop or g
         }
         fun queryTarget(q: String) = if (q.isBlank()) null else Target(text = q, contentDesc = q)
 
-        if (name in setOf("launch_app", "open_url", "web_search") && offScreen())
-            return Res(false, "The screen is off or the phone is locked, so no app or browser can be opened. Answer by voice using Google Search yourself; if the user needs an app, tell them to unlock the phone.", name)
+        if (name in setOf("launch_app", "open_url") && offScreen())
+                    return Res(false, "The screen is off or the phone is locked, so no app or browser can be opened. Answer by voice using web_search; if the user needs an app, tell them to unlock the phone.", name)
         return try {
             val note: String = when (name) {
                 "launch_app" -> {
@@ -522,7 +523,16 @@ When you finish a task, say so in one short sentence. If the user says stop or g
                     "Dragged"
                 }
                 "open_url" -> { desc = "Open ${s("url")}"; act(Step(StepType.OPEN_URL, value = s("url"), retries = 0)) }
-                "web_search" -> { desc = "Search \"${s("query")}\""; act(Step(StepType.WEB_SEARCH, value = s("query"), retries = 0)) }
+                                "web_search" -> {
+                                    val q = s("query")
+                                    desc = "Search \"$q\""
+                                    if (offScreen()) {
+                                        if (q.isBlank()) throw StepFailure("Search query is empty.")
+                                        withContext(Dispatchers.IO) { app.gemini.searchGrounded(q) }
+                                    } else {
+                                        act(Step(StepType.WEB_SEARCH, value = q, retries = 0))
+                                    }
+                                }
                 "global_action" -> { desc = "System: ${s("action")}"; act(Step(StepType.GLOBAL, value = s("action"), retries = 0)) }
                 "system_action" -> { desc = "Setting: ${s("key")}=${s("value")}"; act(Step(StepType.SYSTEM, value = s("key") + "=" + s("value"), retries = 0)) }
                 "open_settings" -> { desc = "Open settings: ${s("page")}"; act(Step(StepType.SYSTEM, value = "open_settings=" + s("page"), retries = 0)) }
