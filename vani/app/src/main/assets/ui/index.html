@@ -342,6 +342,14 @@ input,textarea,select,button{border:0;outline:none}
 .acci,.ap,#apps .app .ap,.appic,#orb i,#orb:active i{background:none;background-color:transparent;box-shadow:none}
 #apps .app.open>.row:first-child{background:none}
 .appic{overflow:visible}
+/* accent: blue */
+:root{--pr:#2f6bff;--red:#5b8cff}
+:root[data-theme=light]{--pr:#2f6bff;--red:#1f55e0}
+#msgs .m.u{background:linear-gradient(135deg,#5b8cff,var(--pr));box-shadow:none}
+.acci,.ddo[aria-selected=true]{background:color-mix(in srgb,var(--red) 16%,transparent)}
+.btn{box-shadow:none}
+#orb.live{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--red) 55%,transparent))}
+.tap{background:color-mix(in srgb,var(--red) 55%,transparent)}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
