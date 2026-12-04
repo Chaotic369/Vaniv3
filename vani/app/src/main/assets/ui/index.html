@@ -494,6 +494,7 @@ nav,#nv{box-shadow:none!important;background-image:none!important}
 #set .ddo small,#set .mut,#set .pm small{font-family:inherit;font-size:12px;font-weight:400;letter-spacing:normal;color:var(--on2)!important}
 #set .mono{font-family:inherit;font-size:inherit}
 #set .acch b,#set .pm b,#set .row>.sp:not(.chip){font-size:14px;font-weight:500;letter-spacing:normal;color:#f2f2f2}
+.tap{display:none!important}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
@@ -715,6 +716,7 @@ var lit={x:h.x,y:h.y,R:R,k:k*.8};
 x.save();x.beginPath();x.rect(0,0,W,H);x.arc(h.x,h.y,R,0,Math.PI*2,true);x.clip();disk(lit,false);x.restore();
 disk(lit,true)}
 })(drawBeams);
+ph.addEventListener('pointerdown',function(){waves=[]});
 color();size();if(!still)requestAnimationFrame(frame);
 })();
 /* ---------- bridge ---------- */
