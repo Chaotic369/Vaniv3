@@ -323,6 +323,17 @@ nav button.on b{transform:translateY(-1px)}
 .sheet .sh::before{content:"";align-self:center;width:38px;height:4px;border-radius:2px;background:rgba(127,127,127,.4);margin-bottom:4px}
 #toast{background:var(--sf);color:var(--on);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 0 1px var(--line)}
 .chip.p,.btn{letter-spacing:.2px}
+/* no outlines */
+.card,#home .card,#apps .card,#set .card,.acard,.stepc,.pm,.ddl,.pcard,.propc{box-shadow:none;border:0}
+.chip,.chip.p,.chip.ok,#chat>.chips .chip,#apps .app .chips .chip,.agrid .chip{border:0;box-shadow:none}
+.btn,.btn.g,.btn.d{border:0;box-shadow:none}
+nav{border:0}
+.bar,#chat .bar{border:0}
+#chat .inp,#chat .inp:focus-within{box-shadow:none}
+#msgs .m.a{box-shadow:none}
+#toast{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+input,textarea,select,button{border:0;outline:none}
+*:focus,*:focus-visible{outline:none!important;box-shadow:none}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
