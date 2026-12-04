@@ -579,15 +579,27 @@ const ph=$('ph'),cv=document.createElement('canvas');cv.id='bgfx';cv.setAttribut
 const x=cv.getContext('2d'),G=28,still=(matchMedia('(prefers-reduced-motion:reduce)').matches||!!(window.VaniNative&&VaniNative.powerSave()));let W=0,H=0,T=null,waves=[],t=0,last=0,col='',spin=0,speed=1;const m={x:0,y:0,s:0};
 function color(){col=getComputedStyle(ph).getPropertyValue('--red').trim()}
 function size(){const d=window.devicePixelRatio||1;W=ph.clientWidth;H=ph.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);if(still)paint()}
-function warp(px,py){let X=px+Math.sin(py/62+px/150+t*.45)*11,Y=py+Math.sin(px/54+py/170+t*.35)*11,h=0;
-if(m.s>.01){const dx=m.x-px,dy=m.y-py,q=Math.max(0,1-Math.hypot(dx,dy)/130),k=q*q*(3-2*q)*m.s;X+=dx*k*.3;Y+=dy*k*.3;h=k}
-for(const w of waves){const dx=px-w.x,dy=py-w.y,r=Math.hypot(dx,dy)||1,q=Math.max(0,1-Math.abs(r-w.r)/70),k=q*q*(3-2*q)*w.a*Math.min(1,w.r/50);X+=dx/r*k*10;Y+=dy/r*k*10;h=Math.max(h,k)}return [X,Y,h]}
-function seg(L,k){const a=L[k-1],p=L[k],b=L[k+1];x.moveTo((a[0]+p[0])/2,(a[1]+p[1])/2);x.quadraticCurveTo(p[0],p[1],(p[0]+b[0])/2,(p[1]+b[1])/2)}
-function curve(L){x.globalAlpha=.08;x.beginPath();x.moveTo((L[0][0]+L[1][0])/2,(L[0][1]+L[1][1])/2);for(let k=1;k<L.length-1;k++){const p=L[k],b=L[k+1];x.quadraticCurveTo(p[0],p[1],(p[0]+b[0])/2,(p[1]+b[1])/2)}x.stroke();
-for(let k=1;k<L.length-1;k++)if(L[k][2]>.02){x.globalAlpha=L[k][2]*.45;x.beginPath();seg(L,k);x.stroke()}}
-function paint(){x.clearRect(0,0,W,H);x.lineWidth=.7;x.strokeStyle=col;
-const P=[];for(let j=0;j<=Math.ceil(H/G)+4;j++){P[j]=[];for(let i=0;i<=Math.ceil(W/G)+4;i++)P[j][i]=warp((i-2)*G,(j-2)*G)}
-P.forEach(curve);P[0].forEach((_,i)=>curve(P.map(row=>row[i])))}
+const D=Array.from({length:260},()=>({u:Math.random(),a:Math.random()*Math.PI*2,l:.12+Math.random()*.5,w:.5+Math.random()*1.1,c:Math.random()}));let ls=0;
+function hole(){const o=$('orb').getBoundingClientRect(),r=ph.getBoundingClientRect(),on=o.width>0;
+let cx=on?o.left-r.left+o.width/2:W/2,cy=on?o.top-r.top+o.height/2:H*.36;
+cx+=(m.x-cx)*.06*m.s;cy+=(m.y-cy)*.06*m.s;
+return {x:cx,y:cy,R:Math.min(W,H)*.23,k:on?1:.4}}
+function disk(h,front){const tilt=-.28;for(const p of D){const a=p.a%(Math.PI*2);if((Math.sin(a)>0)!==front)continue;
+const rad=h.R*(1.08+p.u*2.1);x.globalAlpha=Math.min(1,p.u*8)*(1-p.u)*.75*h.k;x.lineWidth=p.w;x.strokeStyle=p.c>.65?'#e879f9':p.c>.57?'#fff':col;
+x.beginPath();x.ellipse(h.x,h.y,rad,rad*.34,tilt,a-p.l,a);x.stroke()}}
+function paint(){x.clearRect(0,0,W,H);const d=spin-ls;ls=spin;
+for(const p of D){p.u-=d*.025;if(p.u<0)p.u+=1;p.a=(p.a+d*.5/(.25+p.u))%(Math.PI*2)}
+const h=hole(),R=h.R;
+let g=x.createRadialGradient(h.x,h.y,R*.8,h.x,h.y,R*2.2);g.addColorStop(0,'rgba(124,58,237,.34)');g.addColorStop(.35,'rgba(109,79,216,.12)');g.addColorStop(1,'rgba(109,79,216,0)');
+x.globalAlpha=h.k;x.fillStyle=g;x.fillRect(0,0,W,H);
+disk(h,false);
+x.globalAlpha=.94*h.k;x.fillStyle='#000';x.beginPath();x.arc(h.x,h.y,R,0,Math.PI*2);x.fill();
+x.strokeStyle='#e879f9';x.shadowColor='#e879f9';x.shadowBlur=16;x.lineWidth=1.4;x.globalAlpha=.7*h.k;x.beginPath();x.arc(h.x,h.y,R+1,0,Math.PI*2);x.stroke();
+x.strokeStyle=col;x.lineWidth=3;x.globalAlpha=.28*h.k;x.beginPath();x.arc(h.x,h.y,R*1.13,Math.PI*1.08,Math.PI*1.92);x.stroke();
+x.shadowBlur=0;
+disk(h,true);
+x.strokeStyle=col;x.lineWidth=1;for(const w of waves){x.globalAlpha=w.a*.35;x.beginPath();x.arc(w.x,w.y,w.r,0,Math.PI*2);x.stroke()}
+x.globalAlpha=1}
 const paths=$('orb').querySelectorAll('.geo path');
 function turn(){paths.forEach((p,i)=>p.setAttribute('transform','rotate('+(spin*(i<4?4:i<7?-6:2)).toFixed(3)+' 50 50)'))}
 function frame(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;
