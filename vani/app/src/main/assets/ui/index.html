@@ -443,6 +443,12 @@ button:focus-visible,input:focus-visible{filter:none}
 .chip.p,.btn.p{color:#a995f0!important}
 #msgs .m.u{background:#0d0d10!important}
 .btn:active,.chip:active{background:#16161a!important}
+#home *:has(>input),#home *:has(>textarea){display:none!important}
+#home .btn,#home button[id*=live],#home button[class*=live]{background:none!important;box-shadow:none!important;border:0!important;color:#f2f2f2!important}
+#home .card,#home [class*=card]{background:#0a0a0c!important;border:0!important;box-shadow:none!important;border-radius:20px!important;padding:14px 16px!important;margin:0 0 14px!important}
+#home h2,#home h3,#home .sec>:first-child,#home [class*=title]{font-size:13px!important;font-weight:600!important;letter-spacing:.08em;text-transform:uppercase;color:#7a7a85!important;margin:22px 4px 10px!important}
+#home .card>*+*,#home [class*=card]>*+*{border-top:1px solid #151518;padding-top:10px;margin-top:10px}
+#home .card:empty,#home [class*=card]:empty{display:none!important}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
