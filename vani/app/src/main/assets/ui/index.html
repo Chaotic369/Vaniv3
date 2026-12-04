@@ -288,6 +288,12 @@ select.f,textarea.f{color:var(--on);font:inherit;background:rgba(127,127,127,.13
 
 .typing i{animation:blink 1.4s ease-in-out infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 
+/* top bar */
+.bar{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 18px;border-bottom:1px solid var(--line)}
+.bar h1{flex:1;min-width:0;font-size:20px;line-height:26px;font-weight:700;letter-spacing:.2px}
+.bar h1::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:middle}
+.bar p{display:none}
+#cclr{position:static;flex:none;margin-left:auto}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
